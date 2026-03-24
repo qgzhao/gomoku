@@ -1,4 +1,46 @@
-# 五子天下 — 在线五子棋
+# 五子天下 — 在线五子棋对战平台
+
+> 支持 50 个在线房间、实时双人对战、自动匹配、段位成长的 Web 五子棋游戏
+
+---
+
+## 项目截图
+
+### 登录 / 注册
+
+| 登录页 | 注册页 | 填写注册 |
+|--------|--------|----------|
+| ![登录](screenshots/01_login.png) | ![注册](screenshots/02_register.png) | ![填写注册](screenshots/03_register_filled.png) |
+
+---
+
+### 游戏大厅
+
+| 大厅房间列表 | 快速匹配中 |
+|-------------|-----------|
+| ![大厅](screenshots/04_lobby.png) | ![匹配中](screenshots/05_matching.png) |
+
+---
+
+### 对战房间
+
+| 等待对手 | 对局开始（黑方） | 对局开始（白方） |
+|---------|----------------|----------------|
+| ![等待](screenshots/06_room_waiting.png) | ![黑方开始](screenshots/09_game_start_black.png) | ![白方开始](screenshots/10_game_start_white.png) |
+
+| 对局进行中（黑方视角） | 对局进行中（白方视角） |
+|----------------------|----------------------|
+| ![对局黑方](screenshots/11_game_playing.png) | ![对局白方](screenshots/12_game_playing_white.png) |
+
+---
+
+### 个人中心 & 排行榜
+
+| 个人中心（战绩/积分/段位） | 排行榜（奖台 + 列表） |
+|--------------------------|---------------------|
+| ![个人中心](screenshots/08_profile.png) | ![排行榜](screenshots/07_ranking.png) |
+
+---
 
 ## 快速启动
 
@@ -36,6 +78,22 @@ cd frontend && npm run dev
 ```
 
 浏览器访问 http://localhost:5173
+
+---
+
+## 技术架构
+
+```
+前端                          后端
+────────────────────          ────────────────────────────────
+Vue 3 + TypeScript            Node.js 20 + Fastify 4
+Pinia (状态管理)               Socket.io 4 (WebSocket)
+Vue Router 4                  Prisma ORM → MySQL 8
+Canvas API (棋盘渲染)          ioredis → Redis 7
+GSAP / Lottie (UI动效)        JWT 认证 (30天有效期)
+Howler.js (音效)              bcryptjs (密码哈希)
+Vite 5 (构建工具)             Zod (接口校验)
+```
 
 ---
 
@@ -84,3 +142,24 @@ gomoku/
         │   └── game.ts           # 游戏状态 (Pinia)
         └── socket/index.ts       # Socket.io 封装
 ```
+
+---
+
+## 段位体系
+
+| 段位 | 名称 | 积分区间 |
+|------|------|---------|
+| 1 段 | 棋童 | 0 – 199 |
+| 2 段 | 学徒 | 200 – 499 |
+| 3 段 | 入门 | 500 – 899 |
+| 4 段 | 进阶 | 900 – 1399 |
+| 5 段 | 精英 | 1400 – 1999 |
+| 6 段 | 高手 | 2000 – 2699 |
+| 7 段 | 大师 | 2700 – 3499 |
+| 8 段 | 宗师 | 3500 – 4399 |
+| 9 段 | 棋圣 | 4400 – 5499 |
+| 10 段 | 棋王 | 5500+ |
+
+---
+
+*五子天下 v1.0 | 2026-03-24*
