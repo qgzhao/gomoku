@@ -26,7 +26,7 @@
 
 | 等待对手 | 对局开始（黑方） | 对局开始（白方） |
 |---------|----------------|----------------|
-| ![等待](screenshots/06_room_waiting.png) | ![黑方开始](screenshots/09_game_start_black.png) | ![白方开始](screenshots/10_game_start_white.png) |
+| ![等待](screenshots/06_room.png) | ![黑方开始](screenshots/09_game_start_black.png) | ![白方开始](screenshots/10_game_start_white.png) |
 
 | 对局进行中（黑方视角） | 对局进行中（白方视角） |
 |----------------------|----------------------|
