@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            BigInt    @id @default(autoincrement())
+  phone         String    @unique @db.VarChar(11)
+  nickname      String    @db.VarChar(20)
+  avatar        String?   @db.VarChar(255)
+  passwordHash  String    @map("password_hash") @db.VarChar(255)
+  score         Int       @default(100)
+  rank          Int       @default(1) @db.TinyInt
+  winCount      Int       @default(0) @map("win_count")
+  loseCount     Int       @default(0) @map("lose_count")
+  drawCount     Int       @default(0) @map("draw_count")
+  streakWin     Int       @default(0) @map("streak_win") @db.TinyInt
+  createdAt     DateTime  @default(now()) @map("created_at")
+  lastLoginAt   DateTime? @map("last_login_at")
+
+  blackGames    GameRecord[] @relation("BlackPlayer")
+  whiteGames    GameRecord[] @relation("WhitePlayer")
+  wonGames      GameRecord[] @relation("Winner")
+  rankHistories RankHistory[]
+
+  @@map("users")
+}
+
+model GameRecord {
+  id               BigInt    @id @default(autoincrement())
+  roomId           String    @map("room_id") @db.VarChar(32)
+  blackId          BigInt    @map("black_id")
+  whiteId          BigInt    @map("white_id")
+  winnerId         BigInt?   @map("winner_id")
+  endReason        EndReason @map("end_reason")
+  blackScoreBefore Int       @map("black_score_before")
+  whiteScoreBefore Int       @map("white_score_before")
+  blackScoreChange Int       @map("black_score_change") @db.TinyInt
+  whiteScoreChange Int       @map("white_score_change") @db.TinyInt
+  movesCount       Int       @map("moves_count") @db.SmallInt
+  durationSec      Int       @map("duration_sec") @db.SmallInt
+  boardReplay      Json      @map("board_replay")
+  createdAt        DateTime  @default(now()) @map("created_at")
+
+  blackPlayer User  @relation("BlackPlayer", fields: [blackId], references: [id])
+  whitePlayer User  @relation("WhitePlayer", fields: [whiteId], references: [id])
+  winner      User? @relation("Winner", fields: [winnerId], references: [id])
+
+  @@map("game_records")
+}
+
+model RankHistory {
+  id        BigInt   @id @default(autoincrement())
+  userId    BigInt   @map("user_id")
+  fromRank  Int      @map("from_rank") @db.TinyInt
+  toRank    Int      @map("to_rank") @db.TinyInt
+  scoreAt   Int      @map("score_at")
+  changedAt DateTime @default(now()) @map("changed_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("rank_history")
+}
+
+enum EndReason {
+  normal
+  surrender
+  timeout
+  draw
+}

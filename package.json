@@ -1,0 +1,11 @@
+{
+  "name": "gomoku",
+  "private": true,
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "dev:backend":  "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "db:push":      "cd backend && npm run db:push",
+    "db:generate":  "cd backend && npm run db:generate"
+  }
+}
